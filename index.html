@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>In Memory of P.R. Manohar</title>
+    <style>
+      :root {
+        --paper: #fbfaf8;
+        --paper-deep: #f2ebe2;
+        --ink: #262525;
+        --muted: #6b5a4a;
+        --line: rgba(102, 85, 68, 0.12);
+        --warm: #8b5e3c;
+        --shadow: rgba(38, 30, 25, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      body {
+        min-height: 100vh;
+      }
+
+      .page {
+        width: 100%;
+        min-height: 100vh;
+        background: linear-gradient(180deg, #f4efe9 0%, #ede4d9 100%);
+      }
+
+      .content {
+        display: grid;
+        grid-template-columns: minmax(260px, 36vw) minmax(0, 64vw);
+        min-height: 100vh;
+      }
+
+      .image-panel {
+        background: #f0e9e3;
+        overflow: hidden;
+        padding: 14px 0 14px 14px;
+      }
+
+      .image-frame {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f0e9e3;
+      }
+
+      .image-frame img {
+        display: block;
+        width: 100%;
+        max-height: 88vh;
+        object-fit: contain;
+        object-position: center center;
+        background: #f0e9e3;
+      }
+
+      .text-panel {
+        padding: clamp(20px, 2.4vw, 42px);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background: rgba(255, 255, 255, 0.0);
+      }
+
+      h1 {
+        margin-top: 12px;
+        font-size: clamp(1.8rem, 1.6vw + 0.9rem, 2.6rem);
+        line-height: 1.06;
+        letter-spacing: -0.04em;
+        color: #221f1d;
+        font-weight: 600;
+        max-width: 20ch;
+        width: min(100%, 20ch);
+        text-wrap: balance;
+      }
+
+      .story {
+        margin-top: 10px;
+        max-width: 38rem;
+        font-size: clamp(0.98rem, 0.58vw + 0.8rem, 1.16rem);
+        line-height: 1.58;
+        color: var(--ink);
+      }
+
+      .story p {
+        margin: 0 0 1em;
+      }
+
+      .story strong {
+        color: #1d1a18;
+        font-weight: 700;
+      }
+
+      .divider {
+        width: clamp(72px, 12vw, 150px);
+        height: 1px;
+        background: rgba(79, 66, 55, 0.35);
+        margin: 12px 0 16px;
+      }
+
+      .tribute {
+        margin-top: 0;
+      }
+
+      .tribute p {
+        margin: 0;
+        font-size: clamp(1.1rem, 0.9vw + 0.9rem, 1.6rem);
+        line-height: 1.4;
+        color: #7a5b41;
+        font-style: italic;
+        letter-spacing: 0.02em;
+      }
+
+      .tribute h2 {
+        margin: 10px 0 8px;
+        font-size: clamp(2rem, 1.8vw + 1.1rem, 2.8rem);
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        color: #2d241f;
+        font-weight: 600;
+        font-family: "Times New Roman", Georgia, serif;
+      }
+
+      .dates {
+        margin-top: 0 !important;
+        font-size: clamp(1.15rem, 1vw + 0.9rem, 1.75rem) !important;
+        letter-spacing: 0.04em;
+        color: #1f1a17 !important;
+        font-weight: 500;
+      }
+
+      .archive-link {
+        margin-top: 18px;
+      }
+
+      .archive-link a {
+        display: inline-block;
+        padding: 9px 14px;
+        text-decoration: none;
+        color: #2a2623;
+        border: 1px solid rgba(42, 38, 35, 0.35);
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      @media (max-width: 850px) {
+        .content {
+          grid-template-columns: 1fr;
+        }
+
+        .image-panel {
+          min-height: 42vh;
+          max-height: 50vh;
+        }
+
+        .image-frame img {
+          object-fit: contain;
+          object-position: center top;
+        }
+
+        .text-panel {
+          padding: 28px 22px 36px;
+        }
+
+        h1 {
+          max-width: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="content">
+        <section class="image-panel" aria-label="Portrait of P.R. Manohar">
+          <div class="image-frame">
+            <img src="daddy.jpg" alt="P.R. Manohar portrait" />
+          </div>
+        </section>
+
+        <article class="text-panel">
+          <h1>The man who put Attur on the internet.</h1>
+
+          <div class="story">
+            <p>
+              The year was <strong>2000</strong>, and the internet had been in India for only five years then.
+              Not even major cities had their own websites. A small town, which was a municipality back then
+              in Salem district, <strong>Attur</strong> had its own website — <strong>www.attur.org</strong>
+            </p>
+
+            <p>
+              A single man created hundreds of pages and maintained the website for more than twenty years,
+              continuously adding local news, weather reports, articles, and public information that was not
+              easily available, eventually moving the site to <strong>www.attur.in</strong>
+            </p>
+
+            <p>
+              Now, the creator rests, and so does the website.
+            </p>
+          </div>
+
+          <div class="divider" aria-hidden="true"></div>
+
+          <div class="tribute">
+            <p>In memory of the visionary</p>
+            <h2>P.R. Manohar B.Sc., B.L.,</h2>
+            <p class="dates">28.02.1950 — 08.06.2026</p>
+            <div class="archive-link">
+              <a href="./archives.html">View archive pages</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

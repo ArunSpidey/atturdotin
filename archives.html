@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attur Web Archive Timeline</title>
+    <style>
+      :root {
+        --paper: #fbfaf8;
+        --paper-soft: #f6eee6;
+        --ink: #262525;
+        --muted: #6b5a4a;
+        --line: rgba(102, 85, 68, 0.12);
+        --warm: #8b5e3c;
+        --shadow: rgba(38, 30, 25, 0.08);
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        background: linear-gradient(180deg, var(--paper) 0%, var(--paper-soft) 100%);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      body {
+        min-height: 100vh;
+      }
+
+      .page {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 40px 24px 64px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 28px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .topbar h1 {
+        margin: 0;
+        font-size: clamp(2rem, 2vw + 1rem, 3.2rem);
+        line-height: 1.08;
+        letter-spacing: -0.04em;
+        font-weight: 600;
+      }
+
+      .topbar a {
+        display: inline-block;
+        padding: 10px 16px;
+        border: 1px solid rgba(65, 54, 46, 0.35);
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 0.92rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .intro {
+        max-width: 920px;
+        margin: 0 0 32px;
+        font-size: clamp(1rem, 0.7vw + 0.83rem, 1.28rem);
+        line-height: 1.7;
+        color: var(--muted);
+      }
+
+      .archive-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 28px;
+      }
+
+      .card {
+        background: rgba(255,255,255,0.18);
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 24px var(--shadow);
+        overflow: hidden;
+      }
+
+      .card-image {
+        display: block;
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        object-position: top center;
+        background: #ece3d8;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .card-body {
+        padding: 18px 18px 20px;
+      }
+
+      .card h2 {
+        margin: 0 0 10px;
+        font-size: clamp(1.35rem, 1vw + 0.9rem, 1.9rem);
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+        font-weight: 600;
+      }
+
+      .card p {
+        margin: 0 0 14px;
+        font-size: 0.98rem;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .links a {
+        display: inline-block;
+        padding: 9px 12px;
+        background: #2b2623;
+        color: #f8f4f0;
+        text-decoration: none;
+        font-size: 0.78rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .card-image-button {
+        border: none;
+        background: none;
+        padding: 0;
+        display: block;
+        width: 100%;
+        cursor: pointer;
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(18, 14, 12, 0.82);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        z-index: 20;
+      }
+
+      .modal.open {
+        display: flex;
+      }
+
+      .modal-content {
+        position: relative;
+        max-width: 96vw;
+        max-height: 92vh;
+        background: #f5f0ea;
+        padding: 12px 12px 8px;
+        box-shadow: 0 18px 48px rgba(0,0,0,0.28);
+      }
+
+      .modal-content img {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 96vw;
+        max-height: 88vh;
+        object-fit: contain;
+        background: #f3eee7;
+      }
+
+      .close-button {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 34px;
+        height: 34px;
+        border: none;
+        background: rgba(18, 14, 12, 0.8);
+        color: white;
+        font-size: 1.4rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      @media (max-width: 700px) {
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .page {
+          padding: 26px 16px 42px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <h1>Web archive timeline</h1>
+        <a href="./index.html">Back to tribute</a>
+      </header>
+
+      <p class="intro">
+        A glimpse into the digital legacy of P.R. Manohar, whose work carried Attur into the early internet age.
+        These archived pages show how a single person built, maintained, and sustained a local online presence for years,
+        creating a lasting record for the town and its people.
+      </p>
+
+      <section class="archive-grid" aria-label="Attur archive timeline">
+        <article class="card">
+            <button class="card-image-button" type="button" data-image="first-ever-landing-page.png" aria-label="Open First ever landing page screenshot in expanded view">
+            <img class="card-image" src="first-ever-landing-page.png" alt="First ever landing page screenshot" />
+          </button>
+          <div class="card-body">
+            <h2>First ever landing page</h2>
+            <p>The earliest known public-facing page for Attur on the web.</p>
+            <div class="links">
+              <a href="https://web.archive.org/web/20010202054300/http://www.attur.org/" target="_blank" rel="noopener noreferrer">Open archive</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+            <button class="card-image-button" type="button" data-image="early-homepage-attur_org.png" aria-label="Open Early homepage screenshot in expanded view">
+            <img class="card-image" src="early-homepage-attur_org.png" alt="Early homepage screenshot" />
+          </button>
+          <div class="card-body">
+            <h2>Early homepage of attur.org</h2>
+            <p>The early site structure and local information pages beginning to take shape.</p>
+            <div class="links">
+              <a href="https://web.archive.org/web/20010604123931/http://www.attur.org/link.html" target="_blank" rel="noopener noreferrer">Open archive</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+            <button class="card-image-button" type="button" data-image="later-stages-attur_org.png" aria-label="Open Later stages screenshot in expanded view">
+            <img class="card-image" src="later-stages-attur_org.png" alt="Later stages screenshot" />
+          </button>
+          <div class="card-body">
+            <h2>Later stages of attur.org</h2>
+            <p>As the portal grew, it became a richer local information resource for the town.</p>
+            <div class="links">
+              <a href="https://web.archive.org/web/20040810235656/http://www.attur.org/link.html" target="_blank" rel="noopener noreferrer">Open archive</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+            <button class="card-image-button" type="button" data-image="page-moved-to-attur_in.png" aria-label="Open Attur.in homepage screenshot in expanded view">
+            <img class="card-image" src="page-moved-to-attur_in.png" alt="Attur.in homepage screenshot" />
+          </button>
+          <div class="card-body">
+            <h2>Page moved to attur.in</h2>
+            <p>Daily weather reporting, wind speed, rainfall, and local updates powered by his own devices.</p>
+            <div class="links">
+                  <a href="https://web.archive.org/web/20111228212148/http://attur.in/" target="_blank" rel="noopener noreferrer">Open archive</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+            <button class="card-image-button" type="button" data-image="last-manual-update.png" aria-label="Open Last manual update screenshot in expanded view">
+            <img class="card-image" src="last-manual-update.png" alt="Last manual update screenshot" />
+          </button>
+          <div class="card-body">
+            <h2>Last manual update</h2>
+            <p>His final known manual update dated 30 October 2020, visible in the weather panel and text below.</p>
+            <div class="links">
+              <a href="https://web.archive.org/web/20250324040929/https://www.attur.in/" target="_blank" rel="noopener noreferrer">Open archive</a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div class="modal" id="imageModal" aria-hidden="true">
+      <div class="modal-content">
+        <button class="close-button" type="button" aria-label="Close preview">×</button>
+        <img id="modalImage" src="" alt="Expanded archive screenshot" />
+      </div>
+    </div>
+
+    <script>
+      const modal = document.getElementById('imageModal');
+      const modalImage = document.getElementById('modalImage');
+      const closeButton = document.querySelector('.close-button');
+      const cards = document.querySelectorAll('.card-image-button');
+
+      cards.forEach((button) => {
+        button.addEventListener('click', () => {
+          modalImage.src = button.dataset.image;
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+        });
+      });
+
+      closeButton.addEventListener('click', () => {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      });
+
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        }
+      });
+    </script>
+  </body>
+</html>
