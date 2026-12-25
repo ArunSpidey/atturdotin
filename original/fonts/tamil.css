@@ -1,0 +1,10 @@
+@font-face {
+  font-family: "Attur Tamil";
+  src: url(tamil.woff2) format("woff2");
+  font-display: swap;
+  unicode-range: U+0B80-0BFF;
+}
+span[lang="ta"], option[lang="ta"] {
+  font-family: "Attur Tamil", "Noto Sans Tamil", Latha, sans-serif;
+  line-height: 1.55;
+}
