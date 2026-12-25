@@ -1,0 +1,63 @@
+.unavailable {
+  display: inline-block;
+  padding: .2em .5em;
+  background: #f4f0eb;
+  color: #4c4036;
+  font: 14px/1.5 Georgia, serif;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+a .unavailable { text-decoration: underline; }
+div.hdr, div.bott, div.emln, div.ftr { box-sizing: border-box; }
+@media (max-width: 1100px) {
+  body { overflow-wrap: anywhere; }
+  img, hr, input, select, textarea, pre, table, div {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  img { height: auto; }
+  pre { white-space: pre-wrap; }
+  table { margin-inline: auto; }
+  td, th { white-space: normal; }
+  table:has(.unavailable) td { height: auto; }
+  div.hdr { font-size: 1.3rem; }
+  a.pht { height: auto; }
+}
+@media (max-width: 700px) {
+  .portal > tbody > tr > td { display: block; width: auto; text-align: center; padding-block: .6rem; }
+  .portal > tbody > tr > td:nth-child(2) { text-align: left; }
+  .portal > tbody > tr > td:nth-child(3) br { display: none; }
+  .portal > tbody > tr > td:nth-child(3) img { margin: .2rem; }
+  .weather { display: block; overflow-x: auto; }
+  .weather > tbody { display: table; width: 620px; }
+}
+body[style*="width:100%"] { width: auto !important; }
+@media (max-width: 960px) {
+  body:has(.hdr) table,
+  body:has(.hdr) table td {
+    width: 100%;
+    height: auto;
+    text-align: center;
+    padding: .4rem 0;
+  }
+  .MsoTableGrid div[style*="position: absolute"] { position: static !important; height: auto !important; }
+  .MsoNormal { margin-inline: 0 !important; text-indent: 0 !important; }
+  textarea[cols], input[size] { max-width: 50vw; }
+  .iwebalbum_table { display: block; overflow-x: auto; }
+}
+@media (max-width: 620px) {
+  .flex-table { table-layout: fixed; width: 100%; }
+  .flex-table td { width: auto; }
+  .flex-table#table1 tr { display: flex; flex-wrap: wrap; }
+  .flex-table#table1 td { flex: 1 1 40%; }
+}
+body[background="DSCN1432.jpg"] > center,
+body[background="DSCN1432.jpg"] > font a {
+  background: rgba(255,255,255,.94);
+  padding: .25em;
+}
+body[background="DSCN1432.jpg"] > font a { display: inline-block; }
+body[background="DSCN1432.jpg"] > font a span { color: #971b10; }
+@media (max-width: 620px) {
+  .plastic-article td { display: block; width: 100%; box-sizing: border-box; }
+}
